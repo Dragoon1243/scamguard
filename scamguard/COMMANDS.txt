@@ -1,0 +1,145 @@
+==============================================
+SCAMGUARD - DEPLOYMENT COMMANDS
+==============================================
+
+📁 Navigate to project directory:
+----------------------------------------------
+cd c:\Users\goudd\OneDrive\Desktop\UPI_Fraud_Detection\scamguard
+
+
+🔧 Initialize Git (if not done):
+----------------------------------------------
+git init
+git add .
+git commit -m "Initial commit - ScamGuard UPI Fraud Detection"
+
+
+🌐 Connect to GitHub:
+----------------------------------------------
+# First, create a repository on GitHub.com
+# Then run these commands (replace YOUR_USERNAME):
+
+git remote add origin https://github.com/YOUR_USERNAME/scamguard.git
+git branch -M main
+git push -u origin main
+
+
+🔐 Generate JWT Secret (PowerShell):
+----------------------------------------------
+-join ((65..90) + (97..122) + (48..57) | Get-Random -Count 32 | % {[char]$_})
+
+
+📊 Check Git Status:
+----------------------------------------------
+git status
+
+
+📤 Push Updates to GitHub:
+----------------------------------------------
+git add .
+git commit -m "Update: description of changes"
+git push
+
+
+🔍 View Git Remote:
+----------------------------------------------
+git remote -v
+
+
+==============================================
+ENVIRONMENT VARIABLES
+==============================================
+
+🖥️ BACKEND (Railway):
+----------------------------------------------
+NODE_ENV=production
+PORT=3001
+DB_HOST=[from Vercel Postgres]
+DB_PORT=5432
+DB_USERNAME=[from Vercel Postgres]
+DB_PASSWORD=[from Vercel Postgres]
+DB_NAME=[from Vercel Postgres]
+JWT_SECRET=[generated random string]
+JWT_EXPIRATION=7d
+CORS_ORIGIN=[your Vercel URL]
+
+
+🌐 FRONTEND (Vercel):
+----------------------------------------------
+NEXT_PUBLIC_API_URL=[your Railway URL]/api
+
+
+==============================================
+IMPORTANT URLS
+==============================================
+
+📱 Vercel Dashboard:
+https://vercel.com/dashboard
+
+🚂 Railway Dashboard:
+https://railway.app/dashboard
+
+🐙 GitHub:
+https://github.com
+
+📦 Vercel Postgres:
+https://vercel.com/dashboard/stores
+
+☁️ Cloudinary (for images):
+https://cloudinary.com
+
+
+==============================================
+TESTING URLS (After Deployment)
+==============================================
+
+Frontend:
+https://your-app.vercel.app
+
+Backend API:
+https://your-app.up.railway.app/api
+
+API Documentation:
+https://your-app.up.railway.app/api/docs
+
+
+==============================================
+QUICK REFERENCE
+==============================================
+
+✅ Root directory for Frontend: apps/web
+✅ Root directory for Backend: apps/api
+✅ Build command (Backend): npm install && npm run build
+✅ Start command (Backend): npm run start:prod
+✅ Framework: Next.js (auto-detected by Vercel)
+
+
+==============================================
+TROUBLESHOOTING
+==============================================
+
+❌ CORS Error:
+- Update CORS_ORIGIN in Railway to match Vercel URL
+- No trailing slash in URL
+
+❌ API Not Found:
+- Check NEXT_PUBLIC_API_URL in Vercel
+- Verify Railway backend is running
+
+❌ Database Error:
+- Verify all DB_ variables in Railway
+- Check Vercel Postgres is active
+
+❌ Build Failed:
+- Check logs in Vercel/Railway
+- Verify root directory is correct
+
+
+==============================================
+SUPPORT FILES
+==============================================
+
+📖 Detailed Guide: VERCEL_DEPLOYMENT_STEPS.md
+✅ Checklist: DEPLOYMENT_CHECKLIST.md
+📚 Full Guide: DEPLOYMENT_GUIDE.md
+📝 README: README.md
